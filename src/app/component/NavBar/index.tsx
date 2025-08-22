@@ -4,19 +4,24 @@ import { Disclosure, DisclosureButton, DisclosurePanel,} from "@headlessui/react
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import DarkModeToggle from "../DarkModeToggle";
+import { usePathname } from "next/navigation";
 
-const navigation = [
-  { name: "Dashboard", href: "/", current: true },
-  { name: "Team", href: "/team", current: false },
-  { name: "Projects", href: "/projects", current: false },
-  { name: "Calendar", href: "/calendar", current: false },
+
+
+export default function Navbar() {
+  const navigation = [
+  { name: "home", href: "/", },
+  { name: "about", href: "/about", },
+  { name: "services", href: "/services", },
+  { name: "contacts", href: "/contacts",  },
 ];
-
+const pathname=usePathname();
 function classNames(...classes: string[]) {
   return classes.filter(Boolean).join(" ");
 }
-
-export default function Navbar() {
+const handelCurrent=(herf:string)=>{
+  return pathname===herf;
+}
   return (
     <Disclosure
       as="nav"
@@ -49,7 +54,7 @@ export default function Navbar() {
                     key={item.name}
                     href={item.href}
                     className={classNames(
-                      item.current
+                      handelCurrent(item.href)
                         ? "bg-gray-950/50 text-white"
                         : "text-gray-300 hover:bg-white/5 hover:text-white",
                       "rounded-md px-3 py-2 text-sm font-medium"
@@ -79,7 +84,7 @@ export default function Navbar() {
               as={Link}
               href={item.href}
               className={classNames(
-                item.current
+                handelCurrent(item.href)
                   ? "bg-gray-950/50 text-white"
                   : "text-gray-300 hover:bg-white/5 hover:text-white",
                 "block rounded-md px-3 py-2 text-base font-medium"
