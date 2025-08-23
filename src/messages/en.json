@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "contact": "Contact",
+    "language": "Language"
+  },
+  "hero": {
+    "title": "Welcome to Our Landing Page",
+    "subtitle": "Build amazing experiences with modern web technologies",
+    "cta": "Get Started",
+    "learnMore": "Learn More"
+  },
+  "features": {
+    "title": "Our Features",
+    "feature1": {
+      "title": "Fast Performance",
+      "description": "Lightning-fast loading times and optimized performance"
+    },
+    "feature2": {
+      "title": "Responsive Design",
+      "description": "Perfect experience across all devices and screen sizes"
+    },
+    "feature3": {
+      "title": "Modern Technology",
+      "description": "Built with the latest web technologies and best practices"
+    }
+  },
+  "footer": {
+    "copyright": "© 2024 Your Company. All rights reserved.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  },
+  "theme": {
+    "light": "Light Mode",
+    "dark": "Dark Mode",
+    "toggle": "Toggle Theme"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Try Again",
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel"
+  }
+}

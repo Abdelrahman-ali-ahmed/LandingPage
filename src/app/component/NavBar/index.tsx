@@ -3,19 +3,25 @@
 import { Disclosure, DisclosureButton, DisclosurePanel,} from "@headlessui/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
+import Image from "next/image";
 import DarkModeToggle from "../DarkModeToggle";
+import LanguageSwitcher from "../LanguageSwitcher";
 import { usePathname } from "next/navigation";
+import { useTranslations } from 'next-intl';
 
 
+
+type NavKey = 'home' | 'about' | 'services' | 'contact';
 
 export default function Navbar() {
-  const navigation = [
-  { name: "home", href: "/", },
-  { name: "about", href: "/about", },
-  { name: "services", href: "/services", },
-  { name: "contacts", href: "/contacts",  },
-];
-const pathname=usePathname();
+  const t = useTranslations('nav');
+  const navigation: { name: NavKey; href: string }[] = [
+    { name: "home", href: "/", },
+    { name: "about", href: "/about", },
+    { name: "services", href: "/services", },
+    { name: "contact", href: "/contacts",  },
+  ];
+  const pathname=usePathname();
 function classNames(...classes: string[]) {
   return classes.filter(Boolean).join(" ");
 }
@@ -40,9 +46,11 @@ const handelCurrent=(herf:string)=>{
           {/* Logo + Links */}
           <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
             <Link href="/" className="flex shrink-0 items-center">
-              <img
+              <Image
                 alt="Your Company"
                 src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
+                width={32}
+                height={32}
                 className="h-8 w-auto"
               />
             </Link>
@@ -60,7 +68,7 @@ const handelCurrent=(herf:string)=>{
                       "rounded-md px-3 py-2 text-sm font-medium"
                     )}
                   >
-                    {item.name}
+                    {t(item.name)}
                   </Link>
                 ))}
               </div>
@@ -68,9 +76,10 @@ const handelCurrent=(herf:string)=>{
           </div>
 
           {/* Right side */}
-          <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
+          <div className="absolute inset-y-0 right-0 flex items-center space-x-2 pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
+                <LanguageSwitcher />
                 <DarkModeToggle  />
-           
+
           </div>
         </div>
       </div>
@@ -90,9 +99,12 @@ const handelCurrent=(herf:string)=>{
                 "block rounded-md px-3 py-2 text-base font-medium"
               )}
             >
-              {item.name}
+              {t(item.name)}
             </DisclosureButton>
           ))}
+          <div className="px-3 py-2">
+            <LanguageSwitcher />
+          </div>
         </div>
       </DisclosurePanel>
     </Disclosure>

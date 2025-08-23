@@ -1,8 +1,13 @@
+'use client';
+
 import Image from "next/image";
 import ThemeShowcase from "./component/ThemeShowcase";
 import ExampleCard from "./component/ExampleCard";
+import { useTranslations } from 'next-intl';
 
 export default function Home() {
+  const t = useTranslations('hero');
+  const tFeatures = useTranslations('features');
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="container mx-auto px-4 py-8">
@@ -11,11 +16,10 @@ export default function Home() {
           <div className="text-center space-y-6">
             <div className="space-y-4">
               <h1 className="text-4xl font-bold text-foreground">
-                🎨 Tailwind CSS Dark Mode
+                {t('title')}
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                A complete dark mode setup with class-based theming, custom CSS variables,
-                and easy-to-use utility classes. Toggle between themes using the switch in the navigation.
+                {t('subtitle')}
               </p>
             </div>
 
@@ -33,18 +37,18 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <ExampleCard
               icon="🌙"
-              title="Class-Based Dark Mode"
-              description="Simple dark mode implementation using Tailwind's class strategy. Just add 'dark' class to html element."
+              title={tFeatures('feature1.title')}
+              description={tFeatures('feature1.description')}
             />
             <ExampleCard
               icon="🎨"
-              title="CSS Variables"
-              description="Custom CSS variables for consistent theming. Easy to customize and extend with your brand colors."
+              title={tFeatures('feature2.title')}
+              description={tFeatures('feature2.description')}
             />
             <ExampleCard
               icon="⚡"
-              title="Easy to Use"
-              description="Semantic class names like bg-background, text-foreground make it intuitive to build themed components."
+              title={tFeatures('feature3.title')}
+              description={tFeatures('feature3.description')}
             />
             <ExampleCard
               icon="🔧"
@@ -76,10 +80,10 @@ export default function Home() {
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
               <button className="bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 transition-colors">
-                View Documentation
+                {t('cta')}
               </button>
               <button className="border border-input bg-background text-foreground px-4 py-2 rounded-md hover:bg-accent hover:text-accent-foreground transition-colors">
-                See Examples
+                {t('learnMore')}
               </button>
             </div>
           </div>
