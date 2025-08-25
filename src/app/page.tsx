@@ -5,7 +5,7 @@ import ThemeShowcase from "./component/ThemeShowcase";
 import ExampleCard from "./component/ExampleCard";
 import { useTranslations } from 'next-intl';
 
-export default function Home() {
+export default  function Home() {
   const t = useTranslations('hero');
   const tFeatures = useTranslations('features');
   return (
@@ -15,7 +15,7 @@ export default function Home() {
           {/* Hero Section */}
           <div className="text-center space-y-6">
             <div className="space-y-4">
-              <h1 className="text-4xl font-bold text-foreground">
+              <h1 className="text-4xl font-bold text-foreground ">
                 {t('title')}
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto">

@@ -7,12 +7,12 @@ import { toggleDarkMode } from "../NavBar/redux/darkModeSlice";
 export default function DarkModeToggle() {
   const isDark = useSelector((state: RootState) => state.darkMode.value);
   const dispatch = useDispatch();
-
   const handleToggle = () => {
     dispatch(toggleDarkMode());
   };
   console.log("isDark", isDark);
-  
+
+   
 
   return (
     <button
@@ -23,10 +23,11 @@ export default function DarkModeToggle() {
       aria-label="Toggle dark mode"
     >
       <span
-        className={`${
-          isDark ? "translate-x-6" : "translate-x-1"
-        } inline-block h-4 w-4 transform rounded-full bg-white transition-transform`}
-      />
+  className={`
+    inline-block h-4 w-4 transform rounded-full bg-white transition-transform
+    ${isDark ? "translate-x-6 rtl:-translate-x-6" : "translate-x-1 rtl:-translate-x-1"}
+  `}
+/>
       <span className="sr-only">Toggle dark mode</span>
     </button>
   );

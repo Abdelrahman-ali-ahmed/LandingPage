@@ -42,22 +42,23 @@ export default async function RootLayout({
   const direction = validLocale === 'ar' ? 'rtl' : 'ltr';
 
   return (
-    <html lang={validLocale} dir={direction}>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
-      >
-        <NextIntlClientProvider messages={messages}>
-          <Providers>
-            <ThemeWrapper>
-              <NavBar />
-              <main className="flex-1">
-                {children}
-              </main>
-              <Footer />
-            </ThemeWrapper>
-          </Providers>
-        </NextIntlClientProvider>
-      </body>
-    </html>
+   <html lang={validLocale} dir={direction} suppressHydrationWarning>
+  <body
+    className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
+  >
+    <NextIntlClientProvider messages={messages}>
+      <Providers>
+        <ThemeWrapper>
+          <NavBar />
+          <main className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </ThemeWrapper>
+      </Providers>
+    </NextIntlClientProvider>
+  </body>
+</html>
+
   );
 }

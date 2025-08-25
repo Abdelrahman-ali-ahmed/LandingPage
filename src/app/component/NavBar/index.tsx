@@ -19,7 +19,7 @@ export default function Navbar() {
     { name: "home", href: "/", },
     { name: "about", href: "/about", },
     { name: "services", href: "/services", },
-    { name: "contact", href: "/contacts",  },
+    { name: "contact", href: "/contact",  },
   ];
   const pathname=usePathname();
 function classNames(...classes: string[]) {

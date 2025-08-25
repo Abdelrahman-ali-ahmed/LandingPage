@@ -6,6 +6,7 @@ import type { RootState } from "../redux/store";
 
 export default function ThemeWrapper({ children }: { children: React.ReactNode }) {
   const isDark = useSelector((state: RootState) => state.darkMode.value);
+console.log("isDark", isDark);
 
   useEffect(() => {
     if (isDark) {
